@@ -3,6 +3,7 @@ package de.htwberlin.einkaufsliste.rezept;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import de.htwberlin.einkaufsliste.fehler.FeldfehlerException;
+import de.htwberlin.einkaufsliste.produkt.ProduktService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,9 +19,11 @@ public class RezeptService {
     private static final Logger log = LoggerFactory.getLogger(RezeptService.class);
 
     private final RezeptRepository rezeptRepository;
+    private final ProduktService produktService;
 
-    public RezeptService(RezeptRepository rezeptRepository) {
+    public RezeptService(RezeptRepository rezeptRepository, ProduktService produktService) {
         this.rezeptRepository = rezeptRepository;
+        this.produktService = produktService;
     }
 
     public List<Rezept> findAlle() {
@@ -43,6 +46,7 @@ public class RezeptService {
 
         for (NeuesRezept.NeueZutat zutat : neueZutaten) {
             rezept.zutatHinzufuegen(new Zutat(zutat.name().trim(), zutat.menge(), zutat.einheit().trim()));
+            produktService.aufnehmen(zutat.name());
         }
         for (int i = 0; i < neueSchritte.size(); i++) {
             NeuesRezept.NeuerSchritt neuerSchritt = neueSchritte.get(i);
