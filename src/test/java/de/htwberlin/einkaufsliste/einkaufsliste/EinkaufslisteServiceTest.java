@@ -95,24 +95,6 @@ class EinkaufslisteServiceTest {
     }
 
     @Test
-    void schlaegtPassendeNamenVor() {
-        assertThat(service.vorschlaege("li")).containsExactly("Linsen");
-        assertThat(service.vorschlaege("  MI ")).containsExactly("Milch");
-    }
-
-    @Test
-    void schlaegtGleicheNamenNurEinmalVor() {
-        eintraege.add(new Einkaufslisteneintrag(5L, "milch", 1, null, 5, false, "demo"));
-
-        assertThat(service.vorschlaege("milch")).containsExactly("Milch");
-    }
-
-    @Test
-    void schlaegtOhneSuchtextAlleNamenAlphabetischVor() {
-        assertThat(service.vorschlaege("")).containsExactly("Eier", "Linsen", "Milch", "Spaghetti");
-    }
-
-    @Test
     void aendertNameStueckzahlUndErledigtAberNichtDieRezeptmenge() {
         doReturn(Optional.of(eintraege.getFirst())).when(repository).findById(1L);
 

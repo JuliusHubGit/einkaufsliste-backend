@@ -7,4 +7,6 @@ import java.util.List;
 public interface EinkaufslisteneintragRepository extends JpaRepository<Einkaufslisteneintrag, Long> {
 
     List<Einkaufslisteneintrag> findAllByOrderByReihenfolgeAsc();
+
+    boolean existsByNameIgnoreCase(String name);
 }

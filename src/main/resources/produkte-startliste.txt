@@ -1,0 +1,193 @@
+# Startliste der Produktliste: ein Name pro Zeile, Zeilen mit # werden ignoriert.
+# Wird bei jedem Start ergaenzt; neue Zeilen hier kommen also beim naechsten Deploy dazu.
+
+# Obst
+Äpfel
+Bananen
+Birnen
+Orangen
+Zitronen
+Limetten
+Weintrauben
+Erdbeeren
+Heidelbeeren
+Himbeeren
+Kiwis
+Mangos
+Ananas
+Avocados
+
+# Gemüse
+Tomaten
+Gurke
+Paprika
+Zwiebeln
+Rote Zwiebeln
+Knoblauch
+Kartoffeln
+Süßkartoffeln
+Möhren
+Brokkoli
+Blumenkohl
+Zucchini
+Aubergine
+Champignons
+Spinat
+Lauch
+Frühlingszwiebeln
+Sellerie
+Kürbis
+Rotkohl
+Weißkohl
+Eisbergsalat
+Feldsalat
+Rucola
+Radieschen
+Mais
+Erbsen
+Ingwer
+
+# Kräuter
+Petersilie
+Schnittlauch
+Basilikum
+Koriander
+Dill
+Rosmarin
+Thymian
+Minze
+
+# Milchprodukte und Eier
+Milch
+Hafermilch
+Butter
+Sahne
+Saure Sahne
+Schmand
+Crème fraîche
+Joghurt
+Griechischer Joghurt
+Quark
+Frischkäse
+Gouda
+Parmesan
+Mozzarella
+Feta
+Reibekäse
+Eier
+
+# Fleisch und Fisch
+Hähnchenbrust
+Hackfleisch
+Speck
+Schinken
+Salami
+Würstchen
+Lachs
+Thunfisch
+Garnelen
+
+# Brot und Backwaren
+Brot
+Toastbrot
+Brötchen
+Tortilla-Wraps
+Knäckebrot
+
+# Nudeln, Reis, Getreide
+Spaghetti
+Penne
+Fusilli
+Lasagneplatten
+Reis
+Basmatireis
+Risottoreis
+Couscous
+Bulgur
+Quinoa
+Haferflocken
+Müsli
+Cornflakes
+
+# Backen
+Mehl
+Zucker
+Puderzucker
+Brauner Zucker
+Backpulver
+Trockenhefe
+Vanillezucker
+Speisestärke
+Kakaopulver
+Schokolade
+Honig
+
+# Konserven und Vorrat
+Passierte Tomaten
+Gehackte Tomaten
+Tomatenmark
+Kokosmilch
+Kichererbsen
+Kidneybohnen
+Linsen
+Rote Linsen
+Gemüsebrühe
+Hühnerbrühe
+Erdnussbutter
+Marmelade
+Nüsse
+Mandeln
+Walnüsse
+
+# Gewürze und Saucen
+Salz
+Pfeffer
+Paprikapulver
+Currypulver
+Kreuzkümmel
+Oregano
+Zimt
+Chiliflocken
+Muskatnuss
+Olivenöl
+Sonnenblumenöl
+Essig
+Balsamico
+Sojasauce
+Senf
+Ketchup
+Mayonnaise
+
+# Getränke
+Wasser
+Mineralwasser
+Orangensaft
+Apfelsaft
+Kaffee
+Tee
+Bier
+Rotwein
+Weißwein
+
+# Tiefkühl
+Tiefkühlpizza
+Tiefkühlgemüse
+Pommes
+Eis
+
+# Haushalt und Drogerie
+Toilettenpapier
+Küchenrolle
+Spülmittel
+Spülmaschinentabs
+Waschmittel
+Müllbeutel
+Alufolie
+Frischhaltefolie
+Backpapier
+Taschentücher
+Zahnpasta
+Duschgel
+Shampoo
+Seife
+Deo

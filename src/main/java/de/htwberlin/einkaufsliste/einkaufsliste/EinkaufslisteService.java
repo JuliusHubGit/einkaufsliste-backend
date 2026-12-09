@@ -1,5 +1,6 @@
 package de.htwberlin.einkaufsliste.einkaufsliste;
 
+import de.htwberlin.einkaufsliste.produkt.ProduktService;
 import de.htwberlin.einkaufsliste.rezept.Zutat;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -25,9 +26,11 @@ public class EinkaufslisteService {
     private static final Logger log = LoggerFactory.getLogger(EinkaufslisteService.class);
 
     private final EinkaufslisteneintragRepository repository;
+    private final ProduktService produktService;
 
-    public EinkaufslisteService(EinkaufslisteneintragRepository repository) {
+    public EinkaufslisteService(EinkaufslisteneintragRepository repository, ProduktService produktService) {
         this.repository = repository;
+        this.produktService = produktService;
     }
 
     public List<Einkaufslisteneintrag> findAlle() {
@@ -72,6 +75,7 @@ public class EinkaufslisteService {
             letztePosition + 1,
             false,
             "demo"));
+        produktService.aufnehmen(eintrag.getName());
         log.info("Einkaufslisteneintrag {} angelegt: {}", eintrag.getId(), eintrag.getName());
         return eintrag;
     }
@@ -90,6 +94,7 @@ public class EinkaufslisteService {
         Map<Long, Einkaufslisteneintrag> betroffen = new LinkedHashMap<>();
 
         for (Zutat zutat : zutaten) {
+            produktService.aufnehmen(zutat.getName());
             String normalform = Namen.normalisieren(zutat.getName());
             String menge = mengeAlsText(zutat);
             Optional<Einkaufslisteneintrag> passend = vorhandene.stream()
@@ -122,11 +127,14 @@ public class EinkaufslisteService {
     @Transactional
     public Optional<Einkaufslisteneintrag> aendern(Long id, EintragAenderung aenderung) {
         Optional<Einkaufslisteneintrag> gefunden = repository.findById(id).map(eintrag -> {
+            String alterName = eintrag.getName();
             eintrag.setName(aenderung.name().trim());
             eintrag.setStueckzahl(aenderung.stueckzahl());
             eintrag.setErledigt(aenderung.erledigt());
             log.info("Einkaufslisteneintrag {} geaendert", id);
-            return repository.save(eintrag);
+            Einkaufslisteneintrag gespeichert = repository.save(eintrag);
+            produktService.umbenannt(alterName, gespeichert.getName());
+            return gespeichert;
         });
         if (gefunden.isEmpty()) {
             log.warn("Einkaufslisteneintrag {} zum Aendern nicht gefunden", id);
@@ -145,23 +153,8 @@ public class EinkaufslisteService {
         return true;
     }
 
-    /**
-     * Namensvorschlaege aus den vorhandenen Eintraegen: ohne Duplikate (Gross-/Kleinschreibung
-     * egal), alphabetisch, hoechstens 10.
-     */
+    /** Namensvorschlaege aus der Produktliste, siehe {@link ProduktService#vorschlaege}. */
     public List<String> vorschlaege(String suchtext) {
-        String suche = Namen.normalisieren(suchtext);
-        Map<String, String> nachNormalform = new LinkedHashMap<>();
-        for (Einkaufslisteneintrag eintrag : repository.findAll()) {
-            String normalform = Namen.normalisieren(eintrag.getName());
-            if (normalform.contains(suche)) {
-                nachNormalform.putIfAbsent(normalform, eintrag.getName());
-            }
-        }
-        return nachNormalform.values().stream()
-            .sorted(String.CASE_INSENSITIVE_ORDER)
-            .limit(10)
-            .toList();
+        return produktService.vorschlaege(suchtext);
     }
-
 }
